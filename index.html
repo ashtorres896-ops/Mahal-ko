@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7bfd2" />
+    <title>A Birthday Love Story</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Birthday page top">19 <span>♡</span></a>
+      <button class="edit-button" id="open-editor" type="button">Edit page</button>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="birthday-title">
+        <p class="eyebrow" id="eyebrow">A little corner of the world for you</p>
+        <h1 id="birthday-title">Happy 19th Birthday</h1>
+        <p class="birthday-name" id="birthday-name">My Beautiful Girl</p>
+
+        <div class="memory-frame">
+          <div class="tape tape-left"></div>
+          <img id="hero-photo" alt="Featured birthday memory" hidden />
+          <div class="photo-placeholder" id="photo-placeholder">
+            <span id="photo-placeholder-text">your favorite memory</span>
+            <b>♡</b>
+          </div>
+          <button class="main-photo-upload" id="main-photo-upload" type="button">Upload main photo</button>
+          <div class="tape tape-right"></div>
+        </div>
+        <input id="main-photo-input" type="file" accept="image/*" hidden />
+      </section>
+
+      <section class="gallery-section" aria-labelledby="memories-title">
+        <div class="section-heading">
+          <p id="gallery-kicker">Little moments, endless love</p>
+          <h2 id="memories-title">Our Memories</h2>
+        </div>
+        <div class="photo-grid" id="photo-grid"></div>
+      </section>
+
+      <section class="cake-section" aria-labelledby="cake-title">
+        <p class="cake-overline" id="cake-overline">Make a wish</p>
+        <h2 id="cake-title">One wish for every wonderful year</h2>
+        <button class="cake-button" id="cake-button" type="button" aria-haspopup="dialog" aria-controls="letter-modal">
+          <span class="cake-shadow" aria-hidden="true"></span>
+          <span class="cake" aria-hidden="true">
+            <span class="candles" id="candles"></span>
+            <span class="top-tier">
+              <i class="drip d1"></i><i class="drip d2"></i><i class="drip d3"></i><i class="drip d4"></i>
+            </span>
+            <span class="middle-tier">
+              <i class="dot dot1"></i><i class="dot dot2"></i><i class="dot dot3"></i><i class="dot dot4"></i>
+            </span>
+            <span class="bottom-tier"></span>
+            <span class="plate"></span>
+          </span>
+          <span class="cake-instruction" id="cake-instruction">Tap the cake to open your letter</span>
+        </button>
+      </section>
+    </main>
+
+    <div class="modal" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-title" hidden>
+      <div class="modal-backdrop"></div>
+      <article class="letter">
+        <button class="modal-close" type="button" aria-label="Close letter">×</button>
+        <p class="letter-kicker" id="letter-kicker">A note for you</p>
+        <h2 id="letter-title">To My Beautiful Girl</h2>
+        <div class="letter-copy" id="letter-copy">
+          <p>My sweetest love,</p>
+          <p>You make ordinary moments feel beautiful, and every day with you is a gift I treasure.</p>
+          <p>May this new year bring you courage, joy, answered prayers, and every dream your heart is holding.</p>
+          <p class="signature">Always, with all my love ♡</p>
+        </div>
+        <div class="song-controls">
+          <audio id="birthday-song" controls hidden></audio>
+          <button class="music-button" id="play-song" type="button" hidden>
+            <span>♪</span> Play your song
+          </button>
+          <span id="song-status">Add your song in Edit page</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="modal" id="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-title" hidden>
+      <div class="modal-backdrop"></div>
+      <article class="editor">
+        <button class="modal-close editor-close" type="button" aria-label="Close editor">×</button>
+        <p class="letter-kicker">Make it yours</p>
+        <h2 id="editor-title">Edit this page</h2>
+
+        <label class="field">Main heading<input id="heading-input" type="text" /></label>
+        <label class="field">Top text<input id="eyebrow-input" type="text" /></label>
+        <label class="field">Birthday name<input id="name-input" type="text" /></label>
+        <label class="field">Photo placeholder text<input id="photo-placeholder-input" type="text" /></label>
+        <label class="field">Gallery text<input id="gallery-kicker-input" type="text" /></label>
+        <label class="field">Gallery heading<input id="memories-input" type="text" /></label>
+        <label class="field">Cake section text<input id="cake-overline-input" type="text" /></label>
+        <label class="field">Cake heading<input id="cake-heading-input" type="text" /></label>
+        <label class="field">Cake instruction<input id="cake-instruction-input" type="text" /></label>
+        <label class="field">Letter label<input id="letter-kicker-input" type="text" /></label>
+        <label class="field">Letter title<input id="letter-title-input" type="text" /></label>
+        <label class="field">Letter<textarea id="letter-input" rows="10"></textarea></label>
+
+        <div class="field">
+          <span>Photos <small>Choose several at once</small></span>
+          <label class="upload-button" for="photo-input">Choose photos</label>
+          <input id="photo-input" type="file" accept="image/*" multiple hidden />
+          <p class="song-file-name">The first uploaded photo becomes the main “Baby Samii” photo.</p>
+          <div class="editor-photos" id="editor-photos"></div>
+        </div>
+
+        <div class="field">
+          <span>Your song <small>Choose an audio file</small></span>
+          <label class="upload-button" for="song-input">Choose song</label>
+          <input id="song-input" type="file" accept="audio/*" hidden />
+          <p class="song-file-name" id="song-file-name">No song selected</p>
+        </div>
+
+        <button class="save-button" id="save-page" type="button">Save changes</button>
+      </article>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
